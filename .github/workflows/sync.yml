@@ -18,42 +18,46 @@ jobs:
           import urllib.request, json, re
           from bs4 import BeautifulSoup
 
-          url = "https://nadirsoft2026.github.io/dzpro-slider/matches.html"
+          host = "nadirsoft2026.github.io"
+          url = f"https://{host}/dzpro-slider/matches.html"
           html = urllib.request.urlopen(url).read().decode("utf-8")
           soup = BeautifulSoup(html, "html.parser")
 
           matches = []
-          for idx, card in enumerate(soup.select(".match-card"), start=1):
-              teams = card.select(".team-name")
-              if len(teams) < 2: continue
-              t1, t2 = teams[0].get_text(strip=True), teams[1].get_text(strip=True)
-              league_el = card.select_one(".league-name")
-              league = league_el.get_text(strip=True) if league_el else ""
-              status_el = card.select_one(".status-badge")
-              st_txt = status_el.get_text(strip=True) if status_el else ""
-              score_el = card.select_one(".score-text")
-              sc_txt = score_el.get_text(strip=True) if score_el else ""
-              time_el = card.select_one(".match-time")
-              kickoff = time_el.get_text(strip=True) if time_el else ""
-
-              s1, s2, period = 0, 0, 0
-              m = re.search(r"(\d+)\s*-\s*(\d+)", sc_txt)
-              if m:
-                  s1, s2 = int(m.group(1)), int(m.group(2))
-                  period = 2 if "انتهت" in st_txt else 1
-              elif "مباشر" in st_txt:
-                  period = 1
-
-              matches.append({
-                  "Id": idx,
-                  "Period": period,
-                  "Kickoff": kickoff,
-                  "Score1": s1,
-                  "Score2": s2,
-                  "League": league,
-                  "Team1": t1,
-                  "Team2": t2
-              })
+          seen = set()
+          for div in soup.find_all(["div", "li", "article", "section"]):
+              imgs = div.find_all("img")
+              if len(imgs) == 2:
+                  texts = [t.strip() for t in div.stripped_strings if t.strip() and t.strip() != "●"]
+                  if len(texts) >= 4:
+                      t1, t2 = texts[0], texts[-1]
+                      key = (t1, t2)
+                      if key in seen or len(t1) > 40 or len(t2) > 40:
+                          continue
+                      seen.add(key)
+                      mid = texts[1:-1]
+                      league = mid[0] if mid else ""
+                      full_mid = " ".join(mid)
+                      s1, s2, period, kickoff = 0, 0, 0, ""
+                      m_score = re.search(r"(\d+)\s*-\s*(\d+)", full_mid)
+                      m_time = re.search(r"(\d{1,2}:\d{2})", full_mid)
+                      if m_score:
+                          s1, s2 = int(m_score.group(1)), int(m_score.group(2))
+                          period = 2 if "انتهت" in full_mid else 1
+                      elif "مباشر" in full_mid:
+                          period = 1
+                      if m_time:
+                          kickoff = m_time.group(1)
+                      matches.append({
+                          "Id": len(matches) + 1,
+                          "Period": period,
+                          "Kickoff": kickoff,
+                          "Score1": s1,
+                          "Score2": s2,
+                          "League": league,
+                          "Team1": t1,
+                          "Team2": t2
+                      })
 
           with open("topMatches", "w", encoding="utf-8") as f:
               json.dump(matches, f, ensure_ascii=False, indent=2)
@@ -70,11 +74,10 @@ jobs:
           }
           with open("matchStats", "w", encoding="utf-8") as f:
               json.dump(stats, f, ensure_ascii=False, indent=2)
-          print(f"Generated {len(matches)} matches!")
+          print(f"Success! Extracted {len(matches)} matches.")
           EOF
-          rm -f ma st
           git config user.name "bot"
           git config user.email "bot@github.com"
-          git add -A
+          git add topMatches matchStats
           git commit -m "update api $(date +'%H:%M')" || exit 0
           git push

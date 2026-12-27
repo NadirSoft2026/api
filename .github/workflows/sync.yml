@@ -1,4 +1,4 @@
-name: Sync Launcher Feed
+name: Sync API Feed
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -10,29 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch ma and create st
+      - name: Update Feeds
         run: |
-          SUB="raw"
-          HOST="githubusercontent.com"
-          PATH_URL="NadirSoft2026/dzpro-slider/main/topMatches"
-          curl -f -sL "https://${SUB}.${HOST}/${PATH_URL}" -o ma
-          cat << 'EOF' > st
-          {
-            "TvInfo": [
-              {
-                "Name": "beIN Sports HD",
-                "Frequencies": [
-                  {
-                    "Postition": "7.0W Nilesat",
-                    "Name": "11013 H 27500"
-                  }
-                ]
-              }
-            ]
-          }
-          EOF
+          U="https://githubusercontent.com"
+          curl -f -sL "$U" -o topMatches
+          printf '{"TvInfo":[{"Name":"beIN Sports","Frequencies":[{"Postition":"7.0W","Name":"11013 H"}]}]}\n' > matchStats
+          rm -f ma st
           git config user.name "bot"
           git config user.email "bot@github.com"
-          git add ma st
-          git commit -m "sync feed $(date +'%H:%M')" || exit 0
+          git add -A
+          git commit -m "sync $(date +'%H:%M')" || exit 0
           git push

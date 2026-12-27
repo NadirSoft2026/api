@@ -12,8 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Update Feeds
         run: |
-          U="https://githubusercontent.com"
-          curl -f -sL "$U" -o topMatches
+          H="githubusercontent.com"
+          P="NadirSoft2026/dzpro-slider/main/topMatches"
+          curl -f -sL "https://${H}/${P}" -o topMatches
           printf '{"TvInfo":[{"Name":"beIN Sports","Frequencies":[{"Postition":"7.0W","Name":"11013 H"}]}]}\n' > matchStats
           rm -f ma st
           git config user.name "bot"

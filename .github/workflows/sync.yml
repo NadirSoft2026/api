@@ -1,0 +1,20 @@
+name: Sync Launcher Feed
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and Save as m
+        run: |
+          curl -sL "https://github.io" -o m
+          git config user.name "bot"
+          git config user.email "bot@github.com"
+          git add m
+          git commit -m "sync feed $(date +'%H:%M')" || exit 0
+          git push

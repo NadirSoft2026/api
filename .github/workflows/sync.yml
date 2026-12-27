@@ -10,11 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and Save as m
+      - name: Fetch and Save as ma
         run: |
-          curl -f -sL "https://githubusercontent.com" -o m
+          HOST="githubusercontent.com"
+          PATH_URL="NadirSoft2026/dzpro-slider/main/topMatches"
+          curl -f -sL "https://${HOST}/${PATH_URL}" -o ma
           git config user.name "bot"
           git config user.email "bot@github.com"
-          git add m
+          git add ma
           git commit -m "sync feed $(date +'%H:%M')" || exit 0
           git push

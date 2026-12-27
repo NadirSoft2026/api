@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch and Save as m
         run: |
-          curl -sL "https://github.io" -o m
+          curl -f -sL "https://githubusercontent.com" -o m
           git config user.name "bot"
           git config user.email "bot@github.com"
           git add m

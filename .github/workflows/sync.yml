@@ -10,15 +10,71 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update Feeds
+      - name: Install BS4
+        run: pip install beautifulsoup4
+      - name: Parse matches.html to topMatches & matchStats
         run: |
-          H="githubusercontent.com"
-          P="NadirSoft2026/dzpro-slider/main/topMatches"
-          curl -f -sL "https://${H}/${P}" -o topMatches
-          printf '{"TvInfo":[{"Name":"beIN Sports","Frequencies":[{"Postition":"7.0W","Name":"11013 H"}]}]}\n' > matchStats
+          python - << 'EOF'
+          import urllib.request, json, re
+          from bs4 import BeautifulSoup
+
+          url = "https://nadirsoft2026.github.io/dzpro-slider/matches.html"
+          html = urllib.request.urlopen(url).read().decode("utf-8")
+          soup = BeautifulSoup(html, "html.parser")
+
+          matches = []
+          for idx, card in enumerate(soup.select(".match-card"), start=1):
+              teams = card.select(".team-name")
+              if len(teams) < 2: continue
+              t1, t2 = teams[0].get_text(strip=True), teams[1].get_text(strip=True)
+              league_el = card.select_one(".league-name")
+              league = league_el.get_text(strip=True) if league_el else ""
+              status_el = card.select_one(".status-badge")
+              st_txt = status_el.get_text(strip=True) if status_el else ""
+              score_el = card.select_one(".score-text")
+              sc_txt = score_el.get_text(strip=True) if score_el else ""
+              time_el = card.select_one(".match-time")
+              kickoff = time_el.get_text(strip=True) if time_el else ""
+
+              s1, s2, period = 0, 0, 0
+              m = re.search(r"(\d+)\s*-\s*(\d+)", sc_txt)
+              if m:
+                  s1, s2 = int(m.group(1)), int(m.group(2))
+                  period = 2 if "انتهت" in st_txt else 1
+              elif "مباشر" in st_txt:
+                  period = 1
+
+              matches.append({
+                  "Id": idx,
+                  "Period": period,
+                  "Kickoff": kickoff,
+                  "Score1": s1,
+                  "Score2": s2,
+                  "League": league,
+                  "Team1": t1,
+                  "Team2": t2
+              })
+
+          with open("topMatches", "w", encoding="utf-8") as f:
+              json.dump(matches, f, ensure_ascii=False, indent=2)
+
+          stats = {
+              "TvInfo": [
+                  {
+                      "Name": "beIN Sports HD",
+                      "Frequencies": [
+                          {"Postition": "7.0W Nilesat", "Name": "11013 H 27500"}
+                      ]
+                  }
+              ]
+          }
+          with open("matchStats", "w", encoding="utf-8") as f:
+              json.dump(stats, f, ensure_ascii=False, indent=2)
+          print(f"Generated {len(matches)} matches!")
+          EOF
           rm -f ma st
           git config user.name "bot"
           git config user.email "bot@github.com"
           git add -A
-          git commit -m "sync $(date +'%H:%M')" || exit 0
+          git commit -m "update api $(date +'%H:%M')" || exit 0
           git push

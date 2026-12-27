@@ -10,14 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and Save as ma
+      - name: Fetch ma and create st
         run: |
           SUB="raw"
           HOST="githubusercontent.com"
           PATH_URL="NadirSoft2026/dzpro-slider/main/topMatches"
           curl -f -sL "https://${SUB}.${HOST}/${PATH_URL}" -o ma
+          cat << 'EOF' > st
+          {
+            "TvInfo": [
+              {
+                "Name": "beIN Sports HD",
+                "Frequencies": [
+                  {
+                    "Postition": "7.0W Nilesat",
+                    "Name": "11013 H 27500"
+                  }
+                ]
+              }
+            ]
+          }
+          EOF
           git config user.name "bot"
           git config user.email "bot@github.com"
-          git add ma
+          git add ma st
           git commit -m "sync feed $(date +'%H:%M')" || exit 0
           git push

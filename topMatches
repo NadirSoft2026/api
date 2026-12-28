@@ -1,7 +1,7 @@
 [
   {
     "Id": 1,
-    "Period": 1,
+    "Period": 2,
     "Kickoff": "",
     "Score1": 0,
     "Score2": 1,
@@ -11,7 +11,7 @@
   },
   {
     "Id": 2,
-    "Period": 1,
+    "Period": 2,
     "Kickoff": "",
     "Score1": 1,
     "Score2": 0,
@@ -21,8 +21,8 @@
   },
   {
     "Id": 3,
-    "Period": 0,
-    "Kickoff": "19:00",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
     "Score2": 0,
     "League": "الدوري المصري",
@@ -31,9 +31,9 @@
   },
   {
     "Id": 4,
-    "Period": 0,
-    "Kickoff": "19:00",
-    "Score1": 0,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 1,
     "Score2": 0,
     "League": "الدوري المصري",
     "Team1": "الأهلي",
@@ -41,20 +41,20 @@
   },
   {
     "Id": 5,
-    "Period": 0,
-    "Kickoff": "19:00",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
-    "Score2": 0,
+    "Score2": 1,
     "League": "الدوري البرتغالي",
     "Team1": "ماريتيمو",
     "Team2": "سبورتينغ براجا"
   },
   {
     "Id": 6,
-    "Period": 0,
-    "Kickoff": "19:45",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
-    "Score2": 0,
+    "Score2": 1,
     "League": "الدوري البرتغالي",
     "Team1": "جيل فيسنتي",
     "Team2": "آروكا"

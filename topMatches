@@ -1,19 +1,19 @@
 [
   {
     "Id": 1,
-    "Period": 0,
-    "Kickoff": "16:00",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
-    "Score2": 0,
+    "Score2": 1,
     "League": "الدوري المصري",
     "Team1": "الجونة",
     "Team2": "غزل المحلة"
   },
   {
     "Id": 2,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 1,
     "Score2": 0,
     "League": "الدوري المصري",
     "Team1": "المقاولون العرب",

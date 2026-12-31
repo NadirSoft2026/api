@@ -3,44 +3,14 @@
     "Id": 1,
     "Period": 1,
     "Kickoff": "",
-    "Score1": 0,
-    "Score2": 1,
-    "League": "Egypt Cup",
-    "Team1": "Zamalek SC",
-    "Team2": "ENPPI"
-  },
-  {
-    "Id": 2,
-    "Period": 1,
-    "Kickoff": "",
-    "Score1": 0,
+    "Score1": 1,
     "Score2": 0,
     "League": "Egypt Cup",
     "Team1": "Pyramids",
     "Team2": "National Bank Of Egypt"
   },
   {
-    "Id": 3,
-    "Period": 1,
-    "Kickoff": "",
-    "Score1": 1,
-    "Score2": 0,
-    "League": "Premier League",
-    "Team1": "Al Sadaqa",
-    "Team2": "New Benghazi FC"
-  },
-  {
-    "Id": 4,
-    "Period": 1,
-    "Kickoff": "",
-    "Score1": 2,
-    "Score2": 0,
-    "League": "Saudi League",
-    "Team1": "Al Ettifaq",
-    "Team2": "Al Feiha"
-  },
-  {
-    "Id": 5,
+    "Id": 2,
     "Period": 1,
     "Kickoff": "",
     "Score1": 1,
@@ -50,7 +20,7 @@
     "Team2": "Kober Khartoum"
   },
   {
-    "Id": 6,
+    "Id": 3,
     "Period": 1,
     "Kickoff": "",
     "Score1": 0,
@@ -60,37 +30,57 @@
     "Team2": "Al Karma"
   },
   {
-    "Id": 7,
+    "Id": 4,
     "Period": 1,
     "Kickoff": "",
-    "Score1": 0,
-    "Score2": 2,
+    "Score1": 1,
+    "Score2": 3,
     "League": "Premier League",
     "Team1": "Khaleej Sirte",
     "Team2": "Tahaddy Benghazi"
   },
   {
+    "Id": 5,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 0,
+    "Score2": 0,
+    "League": "NIFL Championship",
+    "Team1": "Strabane Athletic",
+    "Team2": "Warrenpoint Town"
+  },
+  {
+    "Id": 6,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 0,
+    "Score2": 0,
+    "League": "NIFL Championship",
+    "Team1": "Ards FC",
+    "Team2": "Ballinamallard United"
+  },
+  {
+    "Id": 7,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 0,
+    "Score2": 0,
+    "League": "Saudi League",
+    "Team1": "Al-Kholood",
+    "Team2": "Al Hazm"
+  },
+  {
     "Id": 8,
     "Period": 1,
     "Kickoff": "",
-    "Score1": 0,
-    "Score2": 2,
-    "League": "Ligi Kuu Bara",
-    "Team1": "Polisi Tanzania FC",
-    "Team2": "Simba SC"
-  },
-  {
-    "Id": 9,
-    "Period": 1,
-    "Kickoff": "",
-    "Score1": 0,
+    "Score1": 1,
     "Score2": 1,
     "League": "Cymru Premier",
     "Team1": "Ammanford",
     "Team2": "Trefelin"
   },
   {
-    "Id": 10,
+    "Id": 9,
     "Period": 1,
     "Kickoff": "",
     "Score1": 0,
@@ -98,6 +88,16 @@
     "League": "Division 3",
     "Team1": "FC Jerusalem",
     "Team2": "Shimshon Tel Aviv"
+  },
+  {
+    "Id": 10,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 0,
+    "Score2": 0,
+    "League": "Professional League",
+    "Team1": "Sohar Club",
+    "Team2": "Saham Club"
   },
   {
     "Id": 11,
@@ -141,6 +141,36 @@
   },
   {
     "Id": 15,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 0,
+    "Score2": 1,
+    "League": "Egypt Cup",
+    "Team1": "Zamalek SC",
+    "Team2": "ENPPI"
+  },
+  {
+    "Id": 16,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 1,
+    "Score2": 0,
+    "League": "Premier League",
+    "Team1": "Al Sadaqa",
+    "Team2": "New Benghazi FC"
+  },
+  {
+    "Id": 17,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 2,
+    "Score2": 1,
+    "League": "Saudi League",
+    "Team1": "Al Ettifaq",
+    "Team2": "Al Feiha"
+  },
+  {
+    "Id": 18,
     "Period": 0,
     "Kickoff": "14:15",
     "Score1": 0,
@@ -148,36 +178,6 @@
     "League": "Premier League",
     "Team1": "Hay Al Wadi",
     "Team2": "Ahli Khartoum"
-  },
-  {
-    "Id": 16,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "NIFL Championship",
-    "Team1": "Strabane Athletic",
-    "Team2": "Warrenpoint Town"
-  },
-  {
-    "Id": 17,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "NIFL Championship",
-    "Team1": "Ards FC",
-    "Team2": "Ballinamallard United"
-  },
-  {
-    "Id": 18,
-    "Period": 0,
-    "Kickoff": "16:10",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "Saudi League",
-    "Team1": "Al-Kholood",
-    "Team2": "Al Hazm"
   },
   {
     "Id": 19,
@@ -364,10 +364,10 @@
     "Period": 1,
     "Kickoff": "",
     "Score1": 0,
-    "Score2": 0,
+    "Score2": 2,
     "League": "Ligi Kuu Bara",
-    "Team1": "JKT Tanzania",
-    "Team2": "Mashujaa Fc"
+    "Team1": "Polisi Tanzania FC",
+    "Team2": "Simba SC"
   },
   {
     "Id": 38,
@@ -401,13 +401,13 @@
   },
   {
     "Id": 41,
-    "Period": 0,
-    "Kickoff": "16:20",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
     "Score2": 0,
-    "League": "Professional League",
-    "Team1": "Sohar Club",
-    "Team2": "Saham Club"
+    "League": "Ligi Kuu Bara",
+    "Team1": "JKT Tanzania",
+    "Team2": "Mashujaa Fc"
   },
   {
     "Id": 42,

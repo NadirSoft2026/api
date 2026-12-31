@@ -1,132 +1,62 @@
 [
   {
     "Id": 1,
-    "Period": 0,
-    "Kickoff": "13:30",
+    "Period": 1,
+    "Kickoff": "",
     "Score1": 0,
     "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "MIL",
-    "Team2": "WOL"
+    "League": "الدوري السعودي",
+    "Team1": "الاتحاد",
+    "Team2": "التعاون"
   },
   {
     "Id": 2,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "WRE",
-    "Team2": "BOL"
+    "Period": 2,
+    "Kickoff": "",
+    "Score1": 1,
+    "Score2": 3,
+    "League": "الدوري السعودي",
+    "Team1": "الخلود",
+    "Team2": "الحزم"
   },
   {
     "Id": 3,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "WBA",
-    "Team2": "STO"
+    "Period": 2,
+    "Kickoff": "",
+    "Score1": 2,
+    "Score2": 1,
+    "League": "الدوري السعودي",
+    "Team1": "الاتفاق",
+    "Team2": "الفيحاء"
   },
   {
     "Id": 4,
-    "Period": 0,
-    "Kickoff": "16:00",
+    "Period": 2,
+    "Kickoff": "",
     "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "WAT",
-    "Team2": "QPR"
+    "Score2": 1,
+    "League": "كأس مصر",
+    "Team1": "الزمالك",
+    "Team2": "الشرقية انبي"
   },
   {
     "Id": 5,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
+    "Period": 2,
+    "Kickoff": "",
+    "Score1": 1,
     "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "SWA",
-    "Team2": "CHA"
+    "League": "كأس مصر",
+    "Team1": "بيراميدز",
+    "Team2": "البنك الاهلي"
   },
   {
     "Id": 6,
     "Period": 0,
-    "Kickoff": "16:00",
+    "Kickoff": "",
     "Score1": 0,
     "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "SOU",
-    "Team2": "CAR"
-  },
-  {
-    "Id": 7,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "NOR",
-    "Team2": "LIN"
-  },
-  {
-    "Id": 8,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "MID",
-    "Team2": "PNE"
-  },
-  {
-    "Id": 9,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "DRB",
-    "Team2": "BBR"
-  },
-  {
-    "Id": 10,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "BRC",
-    "Team2": "WHU"
-  },
-  {
-    "Id": 11,
-    "Period": 0,
-    "Kickoff": "16:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "BIR",
-    "Team2": "POR"
-  },
-  {
-    "Id": 12,
-    "Period": 0,
-    "Kickoff": "18:30",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "تشامبيونشيب",
-    "Team1": "BRN",
-    "Team2": "SHU"
-  },
-  {
-    "Id": 13,
-    "Period": 0,
-    "Kickoff": "21:00",
-    "Score1": 0,
-    "Score2": 0,
-    "League": "الدوري الإنجليزي",
-    "Team1": "LEE",
-    "Team2": "EVE"
+    "League": "الدوري الجزائري",
+    "Team1": "القسنطيني",
+    "Team2": "مولودية الجزائر"
   }
 ]

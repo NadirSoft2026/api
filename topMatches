@@ -1,9 +1,9 @@
 [
   {
     "Id": 1,
-    "Period": 0,
-    "Kickoff": "21:00",
-    "Score1": 0,
+    "Period": 1,
+    "Kickoff": "",
+    "Score1": 1,
     "Score2": 0,
     "League": "الدوري الإنجليزي",
     "Team1": "ليدز يونايتد",
